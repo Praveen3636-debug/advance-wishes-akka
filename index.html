@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Countdown to Saranya Akka's Birthday 🎉</title>
+    <style>
+        body {
+            margin:0;
+            font-family:'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color:white;
+            text-align:center;
+            padding:50px 20px;
+        }
+
+        h1 {
+            font-size:3em;
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from {text-shadow:0 0 10px #fff;}
+            to {text-shadow:0 0 25px #ffdde1;}
+        }
+
+        #countdown {
+            font-size:2em;
+            margin:20px 0;
+            display:none;
+        }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            font-size: 1em;
+            background: white;
+            color: #ff4f81;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #ff4f81;
+            color: white;
+        }
+
+        .birthday-msg {
+            font-size:2em;
+            margin-top:30px;
+            color:#fff700;
+            animation:fadeIn 2s;
+            display:none;
+        }
+
+        @keyframes fadeIn {
+            from {opacity:0;}
+            to {opacity:1;}
+        }
+
+        .quotes {
+            margin-top:30px;
+            font-size:1.5em;
+            line-height:1.6;
+            min-height:120px;
+            display:none;
+        }
+
+        .images {
+            margin-top:25px;
+            display:none;
+        }
+
+        .images img {
+            width:250px;
+            border-radius:15px;
+            margin:10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎂 Countdown to Saranya Akka's Birthday 🎂</h1>
+
+<!-- Button to start countdown -->
+<button id="startBtn" class="btn">🎉 Start Countdown 🎉</button>
+
+<!-- Countdown Timer -->
+<div id="countdown"></div>
+
+<!-- Birthday Message -->
+<div id="birthdayMessage" class="birthday-msg"></div>
+
+<!-- Akka-Thambi Images -->
+<div class="images">
+    <img src="akka.jpg" alt="Akka">
+    <img src="thambi.jpg" alt="Thambi">
+</div>
+
+<!-- Rotating Quotes -->
+<div class="quotes" id="quotes"></div>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const countdownEl = document.getElementById("countdown");
+const birthdayMsgEl = document.getElementById("birthdayMessage");
+const quotesEl = document.getElementById("quotes");
+const imagesDiv = document.querySelector(".images");
+
+// Quotes array
+const quotesArr = [
+    "You may not be my sister by blood, but you are my sister by heart. ❤️",
+    "அக்கா, உன் அன்பு என் இதயத்தில் ஊற்றமாய் நிரம்புகிறது, உன்னோடு நான் பகிர்ந்த ஒவ்வொரு நிமிடமும் நினைவாகும்.",
+    "A sister like you is a gift I never expected but will always treasure. 💕",
+    "நாம் ரத்தத்தில் இணைக்கப்படவில்லை என்றாலும், உன் அன்பும் உறவும் என் வாழ்வின் உயர்ந்த ரத்தமாக உள்ளது.",
+    "Thank you for being my guiding star and my Akka in every way. 🌟",
+    "நான் எப்போதும் உன் அக்காவாக இருக்கும், உன்னோடு கொண்டிருக்கும் உறவு வாழ்நாளும் உறுதி."
+];
+
+// Variables for timers
+let countdownInterval;
+let quotesInterval;
+
+// Start button click
+startBtn.addEventListener("click", () => {
+    // Hide button
+    startBtn.style.display = "none";
+
+    // Show countdown, quotes, and images
+    countdownEl.style.display = "block";
+    quotesEl.style.display = "block";
+    imagesDiv.style.display = "block";
+
+    // Set target date 9 days from now
+    const targetDate = new Date(new Date().getTime() + 9*24*60*60*1000);
+
+    // Countdown function
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+            clearInterval(countdownInterval);
+            clearInterval(quotesInterval);
+            countdownEl.style.display = "none";
+            quotesEl.style.display = "none";
+            birthdayMsgEl.style.display = "block";
+            birthdayMsgEl.innerText = "💖 You were born! Happy Birthday Saranya Akka! 🎉✨";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000*60*60*24));
+        const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+        const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+        const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+        countdownEl.innerText = `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s remaining`;
+    }
+
+    updateCountdown();
+    countdownInterval = setInterval(updateCountdown, 1000);
+
+    // Rotate quotes
+    let i = 0;
+    function rotateQuotes() {
+        quotesEl.innerText = quotesArr[i];
+        i = (i + 1) % quotesArr.length;
+    }
+    rotateQuotes();
+    quotesInterval = setInterval(rotateQuotes, 7000);
+});
+</script>
+
+</body>
+</html>
